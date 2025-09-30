@@ -1,0 +1,60 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Register Account</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.6.1/css/all.css">
+    <style>
+        body {
+            background-color: #7abecc;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .register-card {
+            background: #74cfbf;
+            padding: 30px;
+            border-radius: 8px;
+            width: 400px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        .register-card h3 {
+            color: #fff;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .btn-register {
+            width: 100%;
+            background: #33ccff;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="register-card">
+        <h3>Register Account</h3>
+        <form method="POST" action="">
+            {% csrf_token %}
+            {% for field in form %}
+                <div class="form-group">
+                    {{ field.label_tag }}
+                    {{ field }}
+                    {% if field.help_text %}
+                        <small class="form-text text-light">{{ field.help_text }}</small>
+                    {% endif %}
+                    {% for error in field.errors %}
+                        <div class="text-danger">{{ error }}</div>
+                    {% endfor %}
+                </div>
+            {% endfor %}
+            <input type="submit" class="btn btn-register" value="Register">
+        </form>
+        <div class="mt-3 text-center text-white">
+            Already have an account? <a href="{% url 'login' %}" class="text-light">Login</a>
+        </div>
+    </div>
+</body>
+</html>

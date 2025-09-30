@@ -1,0 +1,59 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Home Delivery</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background: #E5E5E5; }
+        .user_card {
+            position: absolute;
+            width: 628px;
+            left: 50%;
+            top: 110px;
+            transform: translateX(-50%);
+            background: rgba(52, 123, 152, 0.2);
+            border-radius: 20px;
+            display: flex;
+            justify-content: center;
+            flex-direction: column;
+            padding: 20px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+    </style>
+</head>
+<body>
+    {% include 'navbar.html' %}
+    <div class="container h-100">
+        <div class="d-flex justify-content-center h-100">
+            <div class="user_card">
+                <h2>Home Delivery</h2>
+                <h5>OrderID# {{ o.id }}</h5>
+                
+                <form method="post" action="">
+                    {% csrf_token %}
+                    
+                    {% for field in forms %}
+                        <div class="form-group mb-3">
+                            {{ field.label_tag }}
+                            {{ field|add_class:"form-control" }}
+                            {% for error in field.errors %}
+                                <div class="text-danger">{{ error }}</div>
+                            {% endfor %}
+                        </div>
+                    {% endfor %}
+
+                    <div class="d-flex justify-content-center mt-3">
+                        <button type="submit" class="btn btn-primary">Add Details</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Optional: Add custom JS for field behaviors
+    </script>
+</body>
+</html>

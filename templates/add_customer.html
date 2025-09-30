@@ -1,0 +1,115 @@
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link
+    rel="stylesheet"
+    href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css"
+  />
+  <title>Customer</title>
+  <style>
+    body {
+      background: linear-gradient(135deg, #dfe9f3 0%, #ffffff 100%);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .customer-card {
+      background: #ffffff;
+      border-radius: 16px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+      padding: 2rem;
+      margin-top: 3rem;
+    }
+
+    h2 {
+      color: #2c3e50;
+      text-align: center;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+    }
+
+    label {
+      font-weight: 500;
+      color: #34495e;
+    }
+
+    input[type="text"],
+    textarea,
+    select,
+    .form-control {
+      border-radius: 8px;
+      border: 1px solid #ced4da;
+      padding: 0.6rem 0.8rem;
+      box-shadow: none;
+      transition: border-color 0.3s ease;
+    }
+
+    input[type="text"]:focus,
+    textarea:focus,
+    select:focus,
+    .form-control:focus {
+      border-color: #6c5ce7;
+      box-shadow: 0 0 0 0.2rem rgba(108, 92, 231, 0.25);
+    }
+
+    .btn-custom {
+      background-color: #6c5ce7;
+      color: #fff;
+      border-radius: 8px;
+      font-weight: 500;
+      padding: 0.5rem 1.5rem;
+      transition: background-color 0.3s ease;
+    }
+
+    .btn-custom:hover {
+      background-color: #5a4bd8;
+    }
+  </style>
+</head>
+<body>
+  {% include 'navbar.html' %}
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-md-8">
+        <div class="customer-card">
+          <h2 id="heading">Add New Customer</h2>
+          <form method="post" action="" id="customer-form">
+            {% csrf_token %}
+            <fieldset disabled>
+              <div class="form-group">
+                <label for="c_phone" id="phonelabel">Contact:</label>
+                <input
+                  type="text"
+                  placeholder="{{customer.c_phone}}"
+                  id="c_phone"
+                  class="form-control"
+                >
+              </div>
+            </fieldset>
+            <div class="form-row">
+              <div class="form-group col-md-6">
+                <label for="c_fname" id="fnamelabel">First Name</label>
+                {{form.c_fname}}
+              </div>
+              <div class="form-group col-md-6">
+                <label for="c_lname" id="lnamelabel">Last Name</label>
+                {{form.c_lname}}
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="c_address" id="addresslabel">Address:</label>
+              {{form.c_address}}
+            </div>
+            <div class="text-center">
+              <button type="submit" class="btn btn-custom" id="button">Add Details</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

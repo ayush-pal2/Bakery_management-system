@@ -1,0 +1,73 @@
+{% load static %}
+<head>
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.6.1/css/all.css" 
+        integrity="sha384-gfdkjb5BdAXd+lj+gudLWI+BXq4IuLW5IT+brZEZsLFm++aCMlF1V92rMkPaX4PP" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.0/umd/popper.min.js"></script>
+  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</head>
+
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top" style="background-color: #3A3A3C;">
+    <a class="navbar-brand" href="{% url 'homepage' %}">
+        <img src="{% static '1.jpeg' %}" alt="Logo" style="width:40px; height:40px;">
+        Bake My Day
+    </a>
+    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNavDropdown">
+        <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNavDropdown">
+        <ul class="navbar-nav ml-auto">
+
+            <li class="nav-item">
+                <a class="nav-link" href="{% url 'homepage' %}">Home</a>
+            </li>
+
+            <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" href="#" id="productsDropdown" role="button" data-toggle="dropdown">
+                    Products
+                </a>
+                <div class="dropdown-menu">
+                    <a class="dropdown-item" href="{% url 'add-product' %}">
+                        <i class="fa fa-plus-circle text-secondary"></i> Add New Product
+                    </a>
+                    <a class="dropdown-item" href="{% url 'add-supplier' %}">
+                        <i class="fa fa-plus-circle text-secondary"></i> Add Supplier
+                    </a>
+                    <a class="dropdown-item" href="{% url 'add-supply-order' %}">
+                        <i class="fa fa-plus-circle text-secondary"></i> Add Supplier's Invoice
+                    </a>
+                    <a class="dropdown-item" href="{% url 'view-supply-order' %}">
+                        <i class="fa fa-eye text-secondary"></i> View Supply Orders
+                    </a>
+                </div>
+            </li>
+
+            <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" href="#" id="salesDropdown" role="button" data-toggle="dropdown">
+                    Sales
+                </a>
+                <div class="dropdown-menu">
+                    <a class="dropdown-item" href="{% url 'find-customer' %}">
+                        <i class="fa fa-cart-plus text-secondary"></i> Take New Order
+                    </a>
+                    <a class="dropdown-item" href="{% url 'view-order' %}">
+                        <i class="fa fa-eye text-secondary"></i> View Orders
+                    </a>
+                    <a class="dropdown-item" href="{% url 'view-home-delivery' %}">
+                        <i class="fa fa-eye text-secondary"></i> View Home Delivery
+                    </a>
+                    <a class="dropdown-item" href="{% url 'dashboard' %}">
+                        <i class="fa fa-chart-line text-secondary"></i> Sales Summary
+                    </a>
+                </div>
+            </li>
+
+            <li class="nav-item">
+                <a class="nav-link" href="{% url 'logout' %}">Log Out</a>
+            </li>
+
+        </ul>
+    </div>
+</nav>

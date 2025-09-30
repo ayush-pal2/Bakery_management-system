@@ -1,0 +1,136 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Receipt</title>
+    <link rel="preconnect" href="https://fonts.gstatic.com"> 
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@587;700&family=Noto+Serif:ital@1&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.6.1/css/all.css">
+    <style>
+        body {
+            background-color: #f5f5f5;
+            font-family: 'Noto Serif', serif;
+        }
+        .invoice-card {
+            max-width: 700px;
+            margin: 50px auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        .invoice-header h1 {
+            font-family: 'Dancing Script', cursive;
+            font-weight: 700;
+            font-size: 36px;
+            margin-bottom: 0;
+        }
+        .invoice-header h5 {
+            margin: 0;
+            font-weight: normal;
+        }
+        .table th, .table td {
+            vertical-align: middle !important;
+        }
+        .text-right th, .text-right td {
+            text-align: right;
+        }
+        a.print-btn, a.back-btn {
+            margin: 20px 10px 0 0;
+        }
+    </style>
+</head>
+<body>
+<div class="invoice-card">
+    <!-- Invoice Title -->
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2>Invoice</h2>
+        <h5>Receipt No. {{ bill.id }}</h5>
+    </div>
+
+    <!-- Company & Customer Info -->
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <div>
+            <h1 class="invoice-header">Bake My Day</h1>
+            <h5>#33, Madina Colony, Gandhi Nagar, Dharwad</h5>
+            <h5>Phone: 7026110263</h5>
+        </div>
+        <div>
+            <img src="{% static '7.jpeg' %}" alt="Logo" style="width:100px;">
+        </div>
+    </div>
+
+    <!-- Customer & Order Details -->
+    <div class="row mb-3">
+        <div class="col-md-6">
+            <table class="table table-borderless">
+                <tr><td><strong>Customer:</strong></td><td></td></tr>
+                <tr><td>Name:</td><td>{{ bill.order.customer.c_fname }} {{ bill.order.customer.c_lname }}</td></tr>
+                <tr><td>Phone:</td><td>{{ bill.order.customer.c_phone }}</td></tr>
+            </table>
+        </div>
+        <div class="col-md-6">
+            <table class="table table-borderless">
+                <tr><td>Date:</td><td>{{ bill.bill_date|date:"d M Y" }}</td></tr>
+                <tr><td>Order#:</td><td>{{ bill.order.id }}</td></tr>
+                <tr><td>Customer#:</td><td>{{ bill.order.customer.id }}</td></tr>
+            </table>
+        </div>
+    </div>
+
+    <!-- Products Table -->
+    <div class="table-responsive mb-3">
+        <table class="table table-bordered">
+            <thead class="table-light">
+                <tr>
+                    <th>S.no</th>
+                    <th>Product</th>
+                    <th>Rate (per 500g)</th>
+                    <th>#Units</th>
+                    <th>Cost</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for ol in ol %}
+                <tr>
+                    <td>{{ forloop.counter }}</td>
+                    <td>{{ ol.product.p_name }}</td>
+                    <td>{{ ol.product.p_price }}</td>
+                    <td>{{ ol.ol_unit }}</td>
+                    <td>{{ ol.ol_cost }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+            <tfoot>
+                <tr>
+                    <td colspan="3" class="text-right">Total:</td>
+                    <td colspan="2">{{ bill.order.order_amount }}</td>
+                </tr>
+                <tr>
+                    <td colspan="3" class="text-right">Discount ({{ bill.discount.d_percent }}%):</td>
+                    <td colspan="2">-{{ bill.discount_bill_amt }}</td>
+                </tr>
+                <tr>
+                    <td colspan="3" class="text-right">Extra Charges:</td>
+                    <td colspan="2">+{{ bill.extra_charge }}</td>
+                </tr>
+                <tr>
+                    <td colspan="3" class="text-right"><strong>Final Amount:</strong></td>
+                    <td colspan="2"><i class="fas fa-rupee-sign"></i> {{ bill.bill_amt }}</td>
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+
+    <!-- Actions -->
+    <div class="d-flex justify-content-end">
+        <a href="#" onclick="window.print();return false;" class="btn btn-primary print-btn">Print</a>
+        <a href="{% url 'homepage' %}" class="btn btn-secondary back-btn">Back</a>
+    </div>
+</div>
+</body>
+</html>
